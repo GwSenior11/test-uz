@@ -68,18 +68,18 @@ input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius
 /* ============ HAR DARSDA FAQAT SHU QISMNI O'ZGARTIRING ============
    q = savol, a = variantlar (BIRINCHISI to'g'ri, sayt o'zi aralashtiradi), e = izoh */
 const DARS = {
-  raqam: "1.1", mavzu: "AXBOROT", soniya: 40, otish: 70,
+  raqam: "1.2", mavzu: "KOMPYUTER TIZIMI", soniya: 40, otish: 70,
   savollar: [
-    {q:"Ma'no va mazmunga ega, ishlov berilgan, shakllangan va tartiblangan ma'lumot — bu?", a:["Axborot","Ma'lumot"], e:"Ma'lumot + ishlov + ma'no = axborot."},
-    {q:"Tayyor bo'lmagan va hali ishlov berilmagan fakt — bu?", a:["Ma'lumot","Axborot"], e:"Ma'lumot — xom fakt."},
-    {q:"Qaysi biri axborot emas, shunchaki ma'lumot?", a:["38.6","Bemorda isitma bor, davolash kerak","Telefon zaryadi 10%","Dars soat 9:00 da 205-xonada"], e:"38.6 nimani bildirishi noma'lum."},
-    {q:"Inson axborotning 90% dan ortig'ini nima orqali oladi?", a:["Ko'rish va eshitish","Ta'm va hid bilish","Teri orqali sezish","Hid bilish va sezish"], e:"Darslikka ko'ra ko'rish va eshitish yetakchi."},
-    {q:"Kontaktlarni ism bo'yicha saralash — axborot bilan qaysi amal?", a:["Ishlov berish","Yig'ish","Saqlash","Uzatish"], e:"5 amal: qabul, yig'ish, ishlov, saqlash, uzatish."},
-    {q:"Svetofor misolida qizil chiroqni ko'rganda miya nima qiladi?", a:["Ishlov beradi: \"qizil = xavf\"","Faqat tasvirni qabul qiladi","Muskullar o'rniga harakat qiladi","Axborotni o'chirib tashlaydi"], e:"Ko'z qabul qiladi, miya ishlov beradi."},
-    {q:"Ovozli xabar axborotning qaysi turiga kiradi?", a:["Tovushli","Matnli","Belgili","Videolavhali"], e:".mp3 — tovushli axborot."},
-    {q:"Yo'l belgilari va ramzlar axborotning qaysi turi?", a:["Belgili","Raqamli","Matnli","Tovushli"], e:"6 tur: matnli, tasvirli, tovushli, videolavhali, belgili, raqamli."},
-    {q:"Axborot texnologiyalari (AT) nima?", a:["Ishlashi axborotga asoslangan har qanday texnologiya","Faqat internetga ulangan kompyuterlar","Faqat axborot saqlaydigan qurilmalar","Faqat telefon va smartfonlar"], e:"AT saqlaydi, qayta ishlaydi va amallar bajaradi."},
-    {q:"Skaner: \"22/tcp open ssh, 80/tcp open http\". Ruxsat berilgan laboratoriyada pentester qanday xulosa qiladi?", a:["SSH va veb-sayt ochiq, ikkalasining himoyasini tekshirish kerak","Server o'chiq, tekshirishga hojat yo'q","Portlar ochiq, demak server allaqachon buzilgan","Bu shovqin, hech qanday axborot bermaydi"], e:"Xom natija tahlildan keyin axborotga aylanadi."}
+    {q:"Operatsion tizim (OS) o'rnatilmagan qurilma aslida nimadan iborat?", a:["Metall va detallar to'plami (hardware)","Tayyor ishchi server","Faqat dasturiy muhit","Avtonom himoya tizimi"], e:"OS o'rnatilmaguncha qurilma shunchaki fizik detallar to'plami bo'lib turadi."},
+    {q:"Qaysi biri kompyuter tizimining ikki asosiy qismidan biri emas?", a:["Internet provayderi","Hardware (apparat ta'minoti)","Software (dasturiy ta'minot)"], e:"Kompyuter tizimining asosiy qatlamlari — hardware va software."},
+    {q:"Qo'l bilan ushlab ko'rish mumkin bo'lgan protsessor, xotira, plata va ekran qaysi qismga kiradi?", a:["Hardware (apparat ta'minoti)","Software (dasturiy ta'minot)","Operatsion tizim (OS)","Brauzer kengaytmasi"], e:"Fizik qismlar hardware (apparat ta'minoti) hisoblanadi."},
+    {q:"Hardware'ga nima va qachon qilishni ko'rsatuvchi 'mantiqiy qatlam' nima?", a:["Software (dasturiy ta'minot)","Elektr ta'minoti bloki","Kabel va konnektorlar","Tarmoq rozetkasi"], e:"Dasturlar, ilovalar va OS tizimning mantiqiy qatlamini tashkil qiladi."},
+    {q:"OS'ning asosiy vazifalaridan biri qanday ta'riflanadi?", a:["Inson va temir o'rtasidagi tarjimon","Faqat rasm chizish vositasi","Elektr tokini to'g'rilovchi qurilma","Antivirus bazasini o'chiruvchi modul"], e:"OS foydalanuvchi buyrug'ini mashina tiliga o'giradi va natijani qaytaradi."},
+    {q:"Foydalanuvchi 'fayl ochish' buyrug'ini berganda 2-bosqichda nima sodir bo'ladi?", a:["OS buyruqni mashina tiliga o'giradi","Monitor o'chib qoladi","Fayl o'chiriladi","Protsessor erib ketadi"], e:"Ketma-ketlik: buyruq -> OS tarjimasi -> Hardware bajaradi -> OS natijani ko'rsatadi."},
+    {q:"Smartfon va aqlli soatni nima uchun kompyuter tizimi deb atash mumkin?", a:["Ularda ham protsessor, xotira va OS ishlaydi","Chunki ular faqat klaviatura bilan boshqariladi","Chunki ularda ekran yo'q","Chunki ular internetga ulanmaydi"], e:"Zamonaviy mobil va taqiladigan qurilmalar ham axborotni saqlab, qayta ishlaydi."},
+    {q:"Kompyuter tizimining kundalik imkoniyatlariga qaysi misol kirmaydi?", a:["Fizik qonunlarni bekor qilish","Onlayn to'lov va o'tkazmalar","Face ID va barmoq izi nazorati","Dasturlash va tahlil"], e:"Kompyuter ma'lumotni saqlaydi, qayta ishlaydi va boshqaradi."},
+    {q:"Pentesting nuqtai nazaridan smart-soat va tibbiy qurilmalarning xavfli jihati nimada?", a:["Ularda ham OS bor, demak hujum yuzasi mavjud","Ularni umuman buzib bo'lmaydi","Ularda xotira bo'lmaydi","Ular faqat matnli fayl ochadi"], e:"OS mavjud bo'lgan har qanday qurilma to'g'ri himoyalanmasa, nishonga aylanishi mumkin."},
+    {q:"Kompyuter tizimi haqidagi eng to'g'ri xulosa qaysi?", a:["OS yordamida vazifalar bajaruvchi hardware va software yaxlit tizimi","Faqat videokarta va monitor majmuasi","Faqat matn terish uchun yaratilgan mashina","OS'siz ishlaydigan barcha dasturlar yig'indisi"], e:"1.2-modul yakuniy ta'rifiga ko'ra bu yaxlit tizimdir."}
   ]
 };
 /* ================================================================ */
