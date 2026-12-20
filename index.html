@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pentest imtihoni</title>
-<meta name="claude:search" content="Pentest darslari uchun hakerlik terminali uslubidagi test sayti. O'quvchi ismini yozadi, 10 ta savolga javob beradi va natija hamda xatolarini ko'radi.">
+<meta name="claude:search" content="Pentest darslari uchun hakerlik terminali uslubidagi test sayti. O'quvchi ismini yozadi, 20 ta savolga javob beradi va natija hamda xatolarini ko'radi.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
 <style>
@@ -68,18 +68,28 @@ input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius
 /* ============ HAR DARSDA FAQAT SHU QISMNI O'ZGARTIRING ============
    q = savol, a = variantlar (BIRINCHISI to'g'ri, sayt o'zi aralashtiradi), e = izoh */
 const DARS = {
-  raqam: "1.2", mavzu: "KOMPYUTER TIZIMI", soniya: 40, otish: 70,
+  raqam: "1.3", mavzu: "KOMPYUTER QISMLARI", soniya: 40, otish: 70,
   savollar: [
-    {q:"Operatsion tizim (OS) o'rnatilmagan qurilma aslida nimadan iborat?", a:["Metall va detallar to'plami (hardware)","Tayyor ishchi server","Faqat dasturiy muhit","Avtonom himoya tizimi"], e:"OS o'rnatilmaguncha qurilma shunchaki fizik detallar to'plami bo'lib turadi."},
-    {q:"Qaysi biri kompyuter tizimining ikki asosiy qismidan biri emas?", a:["Internet provayderi","Hardware (apparat ta'minoti)","Software (dasturiy ta'minot)"], e:"Kompyuter tizimining asosiy qatlamlari — hardware va software."},
-    {q:"Qo'l bilan ushlab ko'rish mumkin bo'lgan protsessor, xotira, plata va ekran qaysi qismga kiradi?", a:["Hardware (apparat ta'minoti)","Software (dasturiy ta'minot)","Operatsion tizim (OS)","Brauzer kengaytmasi"], e:"Fizik qismlar hardware (apparat ta'minoti) hisoblanadi."},
-    {q:"Hardware'ga nima va qachon qilishni ko'rsatuvchi 'mantiqiy qatlam' nima?", a:["Software (dasturiy ta'minot)","Elektr ta'minoti bloki","Kabel va konnektorlar","Tarmoq rozetkasi"], e:"Dasturlar, ilovalar va OS tizimning mantiqiy qatlamini tashkil qiladi."},
-    {q:"OS'ning asosiy vazifalaridan biri qanday ta'riflanadi?", a:["Inson va temir o'rtasidagi tarjimon","Faqat rasm chizish vositasi","Elektr tokini to'g'rilovchi qurilma","Antivirus bazasini o'chiruvchi modul"], e:"OS foydalanuvchi buyrug'ini mashina tiliga o'giradi va natijani qaytaradi."},
-    {q:"Foydalanuvchi 'fayl ochish' buyrug'ini berganda 2-bosqichda nima sodir bo'ladi?", a:["OS buyruqni mashina tiliga o'giradi","Monitor o'chib qoladi","Fayl o'chiriladi","Protsessor erib ketadi"], e:"Ketma-ketlik: buyruq -> OS tarjimasi -> Hardware bajaradi -> OS natijani ko'rsatadi."},
-    {q:"Smartfon va aqlli soatni nima uchun kompyuter tizimi deb atash mumkin?", a:["Ularda ham protsessor, xotira va OS ishlaydi","Chunki ular faqat klaviatura bilan boshqariladi","Chunki ularda ekran yo'q","Chunki ular internetga ulanmaydi"], e:"Zamonaviy mobil va taqiladigan qurilmalar ham axborotni saqlab, qayta ishlaydi."},
-    {q:"Kompyuter tizimining kundalik imkoniyatlariga qaysi misol kirmaydi?", a:["Fizik qonunlarni bekor qilish","Onlayn to'lov va o'tkazmalar","Face ID va barmoq izi nazorati","Dasturlash va tahlil"], e:"Kompyuter ma'lumotni saqlaydi, qayta ishlaydi va boshqaradi."},
-    {q:"Pentesting nuqtai nazaridan smart-soat va tibbiy qurilmalarning xavfli jihati nimada?", a:["Ularda ham OS bor, demak hujum yuzasi mavjud","Ularni umuman buzib bo'lmaydi","Ularda xotira bo'lmaydi","Ular faqat matnli fayl ochadi"], e:"OS mavjud bo'lgan har qanday qurilma to'g'ri himoyalanmasa, nishonga aylanishi mumkin."},
-    {q:"Kompyuter tizimi haqidagi eng to'g'ri xulosa qaysi?", a:["OS yordamida vazifalar bajaruvchi hardware va software yaxlit tizimi","Faqat videokarta va monitor majmuasi","Faqat matn terish uchun yaratilgan mashina","OS'siz ishlaydigan barcha dasturlar yig'indisi"], e:"1.2-modul yakuniy ta'rifiga ko'ra bu yaxlit tizimdir."}
+    {q:"Kompyuter tizimi qaysi ikki qismdan iborat?", a:["Hardware va Software","Faqat monitor va klaviatura","Brauzer va antivirus","CPU va RAM"], e:"Kompyuter = Hardware + Software. Bu yagona tizim kompyuter tizimi deyiladi."},
+    {q:"Odamga o'xshatsak, hardware nimaga to'g'ri keladi?", a:["Tana","Aql-idrok","Kayfiyat","Xotira va hissiyot"], e:"Hardware — jismoniy qismlar (tana), software esa dasturlar (aql-idrok)."},
+    {q:"Quyidagilardan qaysi biri software hisoblanadi?", a:["Antivirus","Monitor","Klaviatura","Printer"], e:"Software ko'z bilan ko'rib, qo'l bilan ushlab bo'lmaydigan qism: brauzer, antivirus, OS."},
+    {q:"Hardware qanday ikki turga bo'linadi?", a:["External (tashqi) va Internal (ichki)","System va Application","Input va Software","Tezkor va sekin"], e:"Hardware tashqi (klaviatura, monitor, printer) va ichki (ona plata, CPU, xotira) qurilmalarga bo'linadi."},
+    {q:"Quyidagilardan qaysi biri kiritish (Input) qurilmasi?", a:["Mikrofon","Monitor","Karnay","Printer"], e:"Input qurilmalari kompyuterga ma'lumot yoki buyruq kiritadi: klaviatura, mikrofon, skaner."},
+    {q:"Quyidagilardan qaysi biri chiqarish (Output) qurilmasi?", a:["Proyektor","Skaner","Klaviatura","Veb-kamera"], e:"Output qurilmalari natijani bizga ko'rsatib beradi: monitor, karnay, printer, proyektor."},
+    {q:"Ilova dasturlarini (Application software) o'rnatishda qaysi manbadan foydalanish xavfsiz?", a:["Faqat ishonchli manbadan","Istalgan saytdan","Begona odam yuborgan fayldan","Reklama havolasidan"], e:"Kiberxavfsizlik qoidasi: ilovalarni faqat ishonchli manbadan o'rnating."},
+    {q:"Korpus ichidagi barcha qurilmalarni birlashtirib, ular o'rtasida aloqani ta'minlaydigan plata qaysi?", a:["Ona plata (Motherboard)","Chipset","RAM","SSD"], e:"Ona plata barcha ichki qurilmalarni birlashtiradi va ular o'rtasidagi aloqani ta'minlaydi."},
+    {q:"Kompyuterning «miyasi» yoki «yuragi» deb qaysi qurilma ataladi?", a:["CPU (protsessor)","RAM","Monitor","Chipset"], e:"CPU — Central Processing Unit, kompyuterning eng asosiy qurilmalaridan biri."},
+    {q:"CPU qanday vazifani bajaradi?", a:["Buyruqlarni bajaradi va ma'lumotlarni qayta ishlaydi","Ma'lumotlarni doimiy saqlaydi","Tasvirni ekranga chiqaradi","Ovozni eshittiradi"], e:"CPU buyruqlarni bajaradi va ma'lumotlarni qayta ishlaydi."},
+    {q:"Chipset nima?", a:["Ona plataga ulangan qurilmalarni boshqaruvchi chiplar to'plami","Ma'lumot saqlanadigan qattiq disk","Operatsion tizim turi","Tashqi chiqarish qurilmasi"], e:"Chipset ba'zi qurilmalarni CPU ga bog'lab beradigan ko'prik vazifasini ham bajaradi."},
+    {q:"Asosiy xotira (RAM) ning vazifasi nima?", a:["Ishlayotgan ma'lumotlarni tezkor almashish","Ma'lumotlarni uzoq muddat saqlash","Qurilmalarni elektr bilan ta'minlash","Tasvirni katta ekranga chiqarish"], e:"RAM kompyuter ishlashi uchun zarur ma'lumotlarni tezkorlik bilan almashishga yordam beradi."},
+    {q:"Elektr o'chganda qaysi xotiradagi ma'lumot o'chib ketadi?", a:["RAM","SSD","HDD","Ikkilamchi xotira"], e:"RAM juda tez, lekin elektr o'chsa ma'lumot o'chib ketadi. Ikkilamchi xotirada saqlanib qoladi."},
+    {q:"Quyidagilardan qaysi biri ikkilamchi xotiraga misol bo'ladi?", a:["SSD va HDD","RAM va CPU","Monitor va printer","Chipset va ona plata"], e:"Ikkilamchi xotira (SSD, HDD) ma'lumotlarni saqlash uchun xizmat qiladi."},
+    {q:"Tizim dasturlari (System software) qanday vazifani bajaradi?", a:["Kompyuterning xotirasi, protsessori va qurilmalarini boshqaradi","Faqat rasm chizadi","Faqat musiqa chaladi","Faqat matn terishga yordam beradi"], e:"Tizim dasturlari ilovalar ishlashi uchun platforma beradi va odatda OS bilan birga keladi."},
+    {q:"Quyidagilardan qaysi biri ilova dasturi (Application software)?", a:["Brauzer","Windows","Linux","Android"], e:"Windows, Linux, Android — tizim dasturlari (OS). Brauzer esa aniq vazifa bajaruvchi ilova."},
+    {q:"Ilova dasturlari qayerga o'rnatiladi?", a:["Operatsion tizimga (OS)","To'g'ridan-to'g'ri hardware ga","Faqat ona plataga","Monitorga"], e:"Muhim: ilova dasturlari kompyuterga to'g'ridan-to'g'ri emas, OS ga o'rnatiladi."},
+    {q:"Umumiy sxemada OS qaysi qatlamni boshqaradi?", a:["Hardware ni","Foydalanuvchini","Antivirus bazasini","Internet provayderini"], e:"Foydalanuvchi ilova bilan ishlaydi, ilova OS orqali ishlaydi, OS esa hardware ni boshqaradi."},
+    {q:"Noma'lum USB va qurilmalar haqida kiberxavfsizlik qoidasi qanday?", a:["Ularga ehtiyot bo'lish kerak","Darhol kompyuterga ulash kerak","Ularni hamma joyda ishlatish mumkin","Xavfsizlikka hech qanday ta'siri yo'q"], e:"Hardware qatlamida noma'lum USB va qurilmalarga ehtiyot bo'ling."},
+    {q:"Operatsion tizimni (OS) yangilab turishdan maqsad nima?", a:["Zaifliklar qolmasligi uchun","Ekran rangini o'zgartirish uchun","Klaviaturani tezlashtirish uchun","Faqat yangi rasm qo'yish uchun"], e:"OS qatlamida tizimni yangilab turing, shunda zaifliklar qolmaydi."}
   ]
 };
 /* ================================================================ */
