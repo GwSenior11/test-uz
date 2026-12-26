@@ -68,32 +68,21 @@ input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius
 /* ============ HAR DARSDA FAQAT SHU QISMNI O'ZGARTIRING ============
    q = savol, a = variantlar (BIRINCHISI to'g'ri, sayt o'zi aralashtiradi), e = izoh */
 const DARS = {
-  raqam: "1.3", mavzu: "KOMPYUTER QISMLARI", soniya: 40, otish: 70,
+  raqam: "1.5", mavzu: "KOMPYUTER QANDAY ISHLAYDI VA TARIXI", soniya: 40, otish: 70,
   savollar: [
-    {q:"Kompyuter tizimi qaysi ikki qismdan iborat?", a:["Hardware va Software","Faqat monitor va klaviatura","Brauzer va antivirus","CPU va RAM"], e:"Kompyuter = Hardware + Software. Bu yagona tizim kompyuter tizimi deyiladi."},
-    {q:"Odamga o'xshatsak, software nimaga to'g'ri keladi?", a:["Aql-idrok","Tana","Qo'l va oyoq","Yurak"], e:"Software — dasturlar (aql-idrok), hardware esa jismoniy qismlar (tana)."},
-    {q:"Klaviatura qaysi turdagi qurilma?", a:["Kiritish (Input)","Chiqarish (Output)","Ichki qurilma","Tizim dasturi"], e:"Klaviatura, mikrofon, skaner — kiritish (Input) qurilmalari."},
-    {q:"Monitor qaysi turdagi qurilma?", a:["Chiqarish (Output)","Kiritish (Input)","Ikkilamchi xotira","Ilova dasturi"], e:"Monitor tasvirni ko'rsatadi, shuning uchun chiqarish (Output) qurilmasi."},
-    {q:"Kompyuterning «miyasi» deb qaysi qurilma ataladi?", a:["CPU (protsessor)","Monitor","Printer","Karnay"], e:"CPU ko'pincha kompyuterning miyasi yoki yuragi deb ataladi."},
-    {q:"Korpus ichidagi barcha qurilmalarni birlashtiradigan plata qaysi?", a:["Ona plata (Motherboard)","Chipset","Printer","Skaner"], e:"Ona plata barcha qurilmalarni birlashtiradi va ular o'rtasidagi aloqani ta'minlaydi."},
-    {q:"Quyidagilardan qaysi biri ikkilamchi xotiraga misol?", a:["SSD va HDD","Klaviatura","Monitor","Brauzer"], e:"Ikkilamchi xotira (SSD, HDD) ma'lumotlarni saqlaydi."},
-    {q:"Windows qaysi turdagi software?", a:["Tizim dasturi","Ilova dasturi","Hardware","Chiqarish qurilmasi"], e:"Windows, Linux, Android — tizim dasturlari (OS)."},
-    {q:"Brauzer qaysi turdagi software?", a:["Ilova dasturi","Tizim dasturi","Hardware","Ichki qurilma"], e:"Brauzer, media pleyer, ofis dasturlari — ilova dasturlari."},
-    {q:"Noma'lum USB va qurilmalarga nisbatan qanday munosabatda bo'lish kerak?", a:["Ehtiyot bo'lish kerak","Darhol ulab ko'rish kerak","Hech qanday ahamiyati yo'q","Faqat ofisda ishlatish kerak"], e:"Hardware qatlami: noma'lum USB va qurilmalarga ehtiyot bo'ling."},
-    {q:"RAM va ikkilamchi xotira haqida qaysi fikr to'g'ri?", a:["RAM juda tez, lekin elektr o'chsa ma'lumot o'chadi; ikkilamchi xotira sekinroq, lekin ma'lumotni saqlab qoladi","RAM ma'lumotni doimiy saqlaydi, ikkilamchi xotira esa elektr o'chsa o'chib ketadi","RAM ham, ikkilamchi xotira ham elektr o'chsa ma'lumotni yo'qotadi","Ikkilamchi xotira RAM dan tezroq ishlaydi"], e:"RAM — tezkor almashinuv, elektr o'chsa o'chadi. Ikkilamchi xotira — saqlash, sekinroq, ma'lumot saqlanib qoladi."},
-    {q:"Qaysi qatorda faqat kiritish (Input) qurilmalari keltirilgan?", a:["Klaviatura, mikrofon, skaner","Mikrofon, karnay, skaner","Klaviatura, printer, skaner","Monitor, mikrofon, proyektor"], e:"Input: klaviatura, mikrofon, skaner (shuningdek sichqoncha, joystik, veb-kamera)."},
-    {q:"Qaysi qatorda faqat chiqarish (Output) qurilmalari keltirilgan?", a:["Monitor, karnay, printer, proyektor","Monitor, mikrofon, printer, proyektor","Karnay, skaner, printer, monitor","Proyektor, klaviatura, karnay, printer"], e:"Output: monitor, karnay, printer, proyektor. Mikrofon va skaner — Input."},
-    {q:"Qaysi qurilmalar guruhi ichki (Internal) hardware ga kiradi?", a:["Ona plata, CPU, xotira","Klaviatura, monitor, printer","Mikrofon, skaner, karnay","Proyektor, printer, monitor"], e:"Ichki qurilmalar korpus ichida joylashgan: ona plata, CPU, xotira. Ularsiz kompyuter ishlamaydi."},
-    {q:"Qaysi qurilma ba'zi qurilmalarni CPU ga bog'lab beradigan «ko'prik» vazifasini bajaradi?", a:["Chipset","RAM","SSD","Proyektor"], e:"Chipset ona plataga ulangan qurilmalarni boshqaradi va ko'prik vazifasini bajaradi."},
-    {q:"Ilova dasturlari haqida qaysi fikr to'g'ri?", a:["Ular to'g'ridan-to'g'ri kompyuterga emas, OS ga o'rnatiladi","Ular to'g'ridan-to'g'ri ona plataga o'rnatiladi","Ular OS siz ishlaydi","Ular hardware ning bir qismi hisoblanadi"], e:"Muhim: ilova dasturlari kompyuterga to'g'ridan-to'g'ri o'rnatilmaydi, ular OS ga o'rnatiladi."},
-    {q:"Umumiy sxemada ichkaridan tashqariga qarab to'g'ri ketma-ketlik qaysi?", a:["Hardware, tizim dasturlari (OS), ilova dasturlari, foydalanuvchi","Hardware, ilova dasturlari, tizim dasturlari (OS), foydalanuvchi","Tizim dasturlari (OS), hardware, ilova dasturlari, foydalanuvchi","Foydalanuvchi, ilova dasturlari, hardware, tizim dasturlari (OS)"], e:"Foydalanuvchi ilova bilan ishlaydi, ilova OS orqali ishlaydi, OS esa hardware ni boshqaradi."},
-    {q:"Qaysi qatorda barcha dasturlar tizim dasturlari (System software)?", a:["Windows, Linux, Android","Windows, brauzer, Linux","Android, media pleyer, Ubuntu","macOS, antivirus, Windows"], e:"Tizim dasturlari: Windows, Ubuntu, Linux, Android, macOS. Brauzer, media pleyer, antivirus — ilovalar."},
-    {q:"Quyidagi tavsiyalardan qaysi biri OS qatlamiga tegishli?", a:["Tizimni yangilab turish, zaifliklar qolmasligi uchun","Noma'lum USB ga ehtiyot bo'lish","Dasturlarni faqat ishonchli manbadan o'rnatish","Kompyuter korpusini yopib qo'yish"], e:"OS: tizimni yangilab turing. USB — hardware qatlami, ishonchli manba — ilovalar qatlami."},
-    {q:"Qaysi juftlik hardware va software ni to'g'ri ko'rsatadi?", a:["CPU — hardware, antivirus — software","Antivirus — hardware, CPU — software","Brauzer — hardware, monitor — software","Windows — hardware, klaviatura — software"], e:"CPU, monitor, klaviatura — hardware. Antivirus, brauzer, Windows — software."}
+    {q:"Kompyuter ishlashida qaysi ketma-ketlik to'g'ri?", a:["Kiritish, xotira, qayta ishlash, chiqarish","Chiqarish, xotira, qayta ishlash, kiritish","Xotira, chiqarish, kiritish, qayta ishlash","Kiritish, chiqarish, xotira, qayta ishlash"], e:"Avval qiymat kiritiladi, xotiradan ma'lumot olinadi, CPU hisoblaydi va natija chiqariladi."},
+    {q:"Ma'lumotlarni asosan qaysi qurilmalar qayta ishlaydi?", a:["CPU va GPU","Monitor va printer","Klaviatura va sichqoncha","SSD va HDD"], e:"Ma'lumotlar CPU va GPU ga uzatiladi va shu yerda qayta ishlanadi."},
+    {q:"Kalkulyatorda 2 + 3 hisoblansa, ekranda 5 chiqishi qaysi bosqich?", a:["Chiqarish","Kiritish","Qayta ishlash","Xotiradan olish"], e:"Natijani ko'rsatish — chiqarish bosqichi."},
+    {q:"Rechen Uhr hisoblagichini kim yaratgan?", a:["Vilgelm Shikkard","Charlz Bebbej","Konrad Zuse","Jon Mauchli"], e:"Rechen Uhr — Vilgelm Shikkardning 1623-yildagi mexanik hisoblagichi."},
+    {q:"Difference Engine asosan qaysi amal orqali jadvallarni hisoblagan?", a:["Qo'shish","Bo'lish","Ko'paytirish","Darajaga oshirish"], e:"Bebbejning Difference Engine mashinasi faqat qo'shish amaliga asoslangan."},
+    {q:"Analytical Engine g'oyasi kimga tegishli?", a:["Charlz Bebbej","Vilgelm Shikkard","Konrad Zuse","Presper Ekkert"], e:"Bebbej uni 1837-yilda loyihalagan, lekin to'liq qurib bitkazilmagan."},
+    {q:"Z3 qanday kompyuter edi?", a:["Elektromexanik","Faqat mexanik","Tranzistorli","Kvant"], e:"Z3 — Konrad Zuse 1941-yilda tugatgan elektromexanik kompyuter."},
+    {q:"Ilk elektron kompyuter sifatida darsda qaysi biri keltirilgan?", a:["ENIAC","Z3","Analytical Engine","Rechen Uhr"], e:"ENIAC 1945-yilda yakunlangan."},
+    {q:"ENIAC ning og'irligi qancha edi?", a:["27 tonna","27 kilogramm","2 tonna","500 tonna"], e:"ENIAC 27 tonna bo'lib, butun zalni egallagan."},
+    {q:"Keylogger nima qiladi?", a:["Bosilgan tugmalarni yozib oladi","Protsessorni sovitib turadi","Diskdagi fayllarni shifrlaydi","Tizimni o'zi yangilab turadi"], e:"Keylogger terilgan ma'lumotni, jumladan parollarni yozib oladi."}
   ]
 };
 /* ================================================================ */
-
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
